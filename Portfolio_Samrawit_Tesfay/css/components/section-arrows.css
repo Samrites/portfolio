@@ -1,0 +1,69 @@
+.section-arrow {
+  --arrow-flip: 1;
+  --arrow-anchor-shift: 0px;
+  --arrow-active-shift: 34px;
+  --arrow-active-scale: 1.24;
+  width: min(100%, var(--max-width));
+  margin: 12px auto 18px;
+  padding: 0 40px;
+  height: 128px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.section-arrow-link {
+  display: inline-flex;
+  text-decoration: none;
+  line-height: 0;
+  transform: translateX(var(--arrow-anchor-shift));
+  transition: transform 120ms ease;
+}
+
+.section-arrow-icon {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: block;
+  background: var(--ink);
+  -webkit-mask: url("../../img/icons/arrow 3.svg") center / contain no-repeat;
+  mask: url("../../img/icons/arrow 3.svg") center / contain no-repeat;
+  transform: translateX(0) scale(1) scaleX(var(--arrow-flip));
+  transform-origin: center;
+  transition: transform 120ms ease;
+}
+
+.section-arrow-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  -webkit-mask: inherit;
+  mask: inherit;
+  transform: translateX(1.7px);
+}
+
+.section-arrow-right {
+  justify-content: flex-end;
+  --arrow-flip: -1;
+  --arrow-active-shift: -34px;
+}
+
+.about-arrow {
+  --arrow-anchor-shift: clamp(-420px, -28vw, -260px);
+  padding-right: 112px;
+  margin-bottom: clamp(30px, 4vw, 56px);
+}
+
+.portfolio-arrow {
+  --arrow-anchor-shift: clamp(240px, 18vw, 340px);
+}
+
+.section-arrow.is-active .section-arrow-icon {
+  transform: translateX(var(--arrow-active-shift)) scale(var(--arrow-active-scale))
+    scaleX(var(--arrow-flip));
+}
+
+.section-arrow-link:focus-visible {
+  outline: 2px solid rgba(0, 188, 143, 0.75);
+  outline-offset: 3px;
+}

@@ -39,29 +39,7 @@
     left: calc(100% - 3px);
   }
 
-  .hero-content {
-    width: min(100%, 420px);
-    margin: clamp(56px, 11vh, 96px) auto 0;
-    align-items: center;
-  }
-
-  .hero-line {
-    width: 100%;
-  }
-
-  .hero h1 {
-    font-size: clamp(3rem, 10.4vw, 4rem);
-    line-height: 0.92;
-    letter-spacing: -0.02em;
-    text-align: center;
-    max-width: 100%;
-  }
-
-  @supports (font-size: 1cqw) {
-    .hero h1 {
-      font-size: clamp(3rem, 10.4vw, 4rem);
-    }
-  }
+  /* HERO */
 
   .hero {
     min-height: max(430px, calc(100svh - 94px));
@@ -70,18 +48,43 @@
     padding-inline: 12px;
   }
 
-  .hero-meta {
-    width: fit-content;
-    max-width: 100%;
-    grid-template-columns: minmax(110px, 162px) auto;
-    justify-content: center;
-    margin-inline: auto;
+  .hero-content {
+    width: min(100%, 420px);
+    margin: clamp(56px, 11vh, 96px) auto 0;
     align-items: center;
-    gap: 5px;
+    transform: none;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 9vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-align: center;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .hero-meta {
+    display: grid;
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-content: center;
+    align-items: center;
+    margin-inline: auto;
+    gap: 10px;
+  }
+
+  .hero-line {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border-top: 3px solid var(--line);
   }
 
   .accent {
-    font-size: clamp(1.75rem, 7.4vw, 2.35rem);
+    font-size: clamp(1.5rem, 6vw, 2.35rem);
+    white-space: nowrap;
   }
 
   .hero-side {
@@ -99,6 +102,8 @@
     width: 84px;
   }
 
+  /* ABOUT */
+
   .about-title {
     width: 100%;
     margin-left: 0;
@@ -113,6 +118,8 @@
     white-space: normal;
     overflow-wrap: anywhere;
   }
+
+  /* PORTFOLIO */
 
   .project-row,
   .project-row.reverse {
@@ -139,13 +146,22 @@
     justify-self: start;
   }
 
+  /* REFERENCES */
+
   .reference-grid article {
     width: 100%;
     min-height: 188px;
   }
 
+  /* CONTACT */
+
   .contact::before {
-    clip-path: polygon(0 48%, 100% 100%, 100% 100%, 0 100%);
+    clip-path: polygon(
+      0 48%,
+      100% 100%,
+      100% 100%,
+      0 100%
+    );
   }
 
   .contact-footer {
@@ -163,30 +179,13 @@
     align-self: flex-end;
   }
 
+  /* SKILLS */
+
   .skills-frame {
     --skills-title-width: min(100%, 410px);
     --skills-border-width: 2px;
     padding: 62px 16px 58px;
     border-width: 2px;
-  }
-
-  .section-arrow {
-    --arrow-active-shift: 22px;
-    --arrow-active-scale: 1.16;
-    margin: 8px auto 12px;
-  }
-
-  .section-arrow-right {
-    --arrow-active-shift: -22px;
-  }
-
-  .about-arrow {
-    --arrow-anchor-shift: clamp(-94px, -24vw, -48px);
-    padding-right: 28px;
-  }
-
-  .portfolio-arrow {
-    --arrow-anchor-shift: clamp(52px, 16vw, 88px);
   }
 
   .skills-title {
@@ -211,6 +210,29 @@
   .skills-bottom-copy img {
     margin-right: 0;
   }
+
+  /* SECTION ARROWS */
+
+  .section-arrow {
+    --arrow-active-shift: 22px;
+    --arrow-active-scale: 1.16;
+    margin: 8px auto 12px;
+  }
+
+  .section-arrow-right {
+    --arrow-active-shift: -22px;
+  }
+
+  .about-arrow {
+    --arrow-anchor-shift: clamp(-94px, -24vw, -48px);
+    padding-right: 28px;
+  }
+
+  .portfolio-arrow {
+    --arrow-anchor-shift: clamp(52px, 16vw, 88px);
+  }
+
+  /* LEGAL */
 
   .legal-main {
     padding-top: 72px;
@@ -243,7 +265,12 @@
   .legal-contact::before {
     inset: -72px 0 auto;
     height: 74px;
-    clip-path: polygon(0 42%, 100% 100%, 100% 100%, 0 100%);
+    clip-path: polygon(
+      0 42%,
+      100% 100%,
+      100% 100%,
+      0 100%
+    );
   }
 
   .legal-contact .contact-footer {
@@ -255,20 +282,31 @@
   }
 }
 
+/* SMALL MOBILE */
+
 @media (max-width: 460px) {
   .hero h1 {
-    font-size: clamp(2.15rem, 10vw, 2.75rem);
-    line-height: 0.94;
-    letter-spacing: -0.015em;
+    font-size: clamp(1.9rem, 9vw, 2.75rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    max-width: 100%;
+    overflow-wrap: normal;
   }
 
   .hero-meta {
-    grid-template-columns: minmax(84px, 1fr) auto;
-    gap: 4px;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .hero-line {
+    width: 100%;
+    min-width: 0;
   }
 
   .accent {
-    font-size: clamp(1.2rem, 8.2vw, 1.9rem);
+    font-size: clamp(1.2rem, 7vw, 1.9rem);
+    white-space: nowrap;
   }
 
   .hero-side {
@@ -285,9 +323,9 @@
   .scroll-hint img {
     width: 74px;
   }
-}
 
-@media (max-width: 460px) {
+  /* ABOUT */
+
   .about {
     gap: 24px;
   }
@@ -323,6 +361,8 @@
     white-space: normal;
   }
 
+  /* PORTFOLIO */
+
   .portfolio h2 {
     width: 100%;
     min-height: 0;
@@ -353,46 +393,31 @@
   }
 }
 
+/* EXTRA SMALL MOBILE */
+
 @media (max-width: 340px) {
   .hero {
     padding-inline: 10px;
   }
 
-  .about {
-    gap: 20px;
-  }
-
-  .about-title {
-    font-size: clamp(1.85rem, 11.8vw, 2.2rem);
-    line-height: 1.06;
-  }
-
-  .about-photo {
-    width: min(100%, 286px);
-  }
-
-  .portfolio h2 {
-    font-size: clamp(1.85rem, 11.4vw, 2.2rem);
-  }
-
-  .project-image-frame {
-    --project-frame-offset: 8px;
-    width: min(100%, 258px);
-  }
-
-  .project-hover-arrow {
-    width: 52px;
-    height: 52px;
-    bottom: calc(-22px - var(--project-frame-offset));
+  .hero h1 {
+    font-size: clamp(1.75rem, 8.5vw, 2.1rem);
   }
 
   .hero-meta {
-    grid-template-columns: minmax(72px, 1fr) auto;
-    gap: 3px;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+
+  .hero-line {
+    width: 100%;
+    min-width: 0;
   }
 
   .accent {
-    font-size: clamp(1rem, 7.2vw, 1.55rem);
+    font-size: clamp(1rem, 6.5vw, 1.55rem);
+    white-space: nowrap;
   }
 
   .hero-side {
@@ -408,5 +433,37 @@
 
   .scroll-hint img {
     width: 68px;
+  }
+
+  /* ABOUT */
+
+  .about {
+    gap: 20px;
+  }
+
+  .about-title {
+    font-size: clamp(1.85rem, 11.8vw, 2.2rem);
+    line-height: 1.06;
+  }
+
+  .about-photo {
+    width: min(100%, 286px);
+  }
+
+  /* PORTFOLIO */
+
+  .portfolio h2 {
+    font-size: clamp(1.85rem, 11.4vw, 2.2rem);
+  }
+
+  .project-image-frame {
+    --project-frame-offset: 8px;
+    width: min(100%, 258px);
+  }
+
+  .project-hover-arrow {
+    width: 52px;
+    height: 52px;
+    bottom: calc(-22px - var(--project-frame-offset));
   }
 }

@@ -1,20 +1,28 @@
 .hero {
   --hero-side-y: 88%;
   --scroll-visual-offset: 76px;
+
   min-height: 100vh;
+  min-height: 100svh;
   display: grid;
   place-items: center;
   position: relative;
+
   padding-top: 52px;
   padding-bottom: 56px;
+  box-sizing: border-box;
 }
 
 .hero-content {
   width: fit-content;
+  max-width: 100%;
+  min-width: 0;
   margin: 0 auto;
+
   display: flex;
   flex-direction: column;
   align-items: center;
+
   transform: translateY(-7vh);
 }
 
@@ -22,14 +30,18 @@
   position: absolute;
   left: 24px;
   top: var(--hero-side-y);
+
   transform: translateY(-50%) rotate(-90deg);
   transform-origin: left center;
+
   font-size: 0.95rem;
   letter-spacing: 0.04em;
   text-transform: none;
+
   color: var(--ink);
   text-decoration: none;
   z-index: 2;
+
   transition: color 120ms ease;
 }
 
@@ -42,53 +54,78 @@
   font-family: "Syne", "Arial Black", sans-serif;
   font-weight: 800;
   font-style: normal;
-  font-size: 128px;
+
+  font-size: clamp(2.5rem, 8vw, 8rem);
   line-height: 1;
   letter-spacing: -0.025em;
+
   text-align: center;
-  vertical-align: middle;
+
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+
+  overflow-wrap: normal;
 }
 
 .hero-meta {
   margin-top: 18px;
+
   display: flex;
   align-items: center;
-  gap: 64px;
+  justify-content: center;
+
+  gap: clamp(12px, 4vw, 64px);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .hero-line {
-  width: 673px;
+  width: min(45vw, 673px);
+  max-width: 100%;
+  min-width: 0;
+
   height: 0;
   border-top: 3px solid var(--line);
+
   opacity: 1;
   background: transparent;
 }
 
 .accent {
   margin: 0;
+
   color: var(--accent);
+
   font-family: "Overpass", "Avenir Next", "Segoe UI", sans-serif;
   font-weight: 700;
   font-style: normal;
-  font-size: 48px;
+
+  font-size: clamp(1.25rem, 3vw, 3rem);
   line-height: 1;
   letter-spacing: -0.025em;
+
   text-align: center;
-  vertical-align: middle;
 }
 
 .scroll-hint {
   position: absolute;
   right: 24px;
   top: var(--hero-side-y);
-  transform: translateY(calc(-50% - var(--scroll-visual-offset)));
+
+  transform: translateY(
+    calc(-50% - var(--scroll-visual-offset))
+  );
+
   color: var(--ink);
   text-decoration: none;
+
   display: inline-flex;
 }
 
 .scroll-hint img {
-  width: 96px;
+  width: clamp(68px, 7vw, 96px);
   height: auto;
   display: block;
 }

@@ -1,13 +1,21 @@
+/* BASE */
+
 @import url("base/fonts.css");
 @import url("base/global.css");
 @import url("base/utilities.css");
 
+/* LAYOUT */
+
 @import url("layout/header.css");
 @import url("layout/anchors.css");
+
+/* COMPONENTS */
 
 @import url("components/site-menu.css");
 @import url("components/buttons.css");
 @import url("components/section-arrows.css");
+
+/* SECTIONS */
 
 @import url("sections/hero.css");
 @import url("sections/about.css");
@@ -16,10 +24,17 @@
 @import url("sections/references.css");
 @import url("sections/contact.css");
 
+/* LEGAL PAGES */
+
 @import url("pages/legal.css");
+
+/* RESPONSIVE */
 
 @import url("responsive/tablet.css");
 @import url("responsive/mobile.css");
 
 /* Hide unavailable demo links */
-a[hidden] { display: none !important; }
+
+a[hidden] {
+  display: none !important;
+}

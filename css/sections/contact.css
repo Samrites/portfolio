@@ -47,7 +47,7 @@
 .contact-form label {
   display: grid;
   gap: 8px;
-  font-size: 0.95rem;
+  font-size: 16px;
 }
 
 .contact-form label.privacy-row {
@@ -160,14 +160,14 @@
 
 .field-error {
   min-height: 1.2em;
-  font-size: 0.82rem;
+  font-size: 16px;
   color: #ff7272;
 }
 
 .form-status {
   min-height: 1.2em;
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 16px;
 }
 
 .form-status.error {
@@ -241,7 +241,7 @@
   color: #f5f5f5;
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 16px;
 }
 
 .social-icon {
@@ -278,3 +278,9 @@
     transform: translateY(-9px) scale(1.06);
   }
 }
+
+/* Reserve space for translated validation messages, including on mobile. */
+.field-error, .form-status { display: block; min-height: 3em; line-height: 1.5; overflow-wrap: anywhere; }
+.contact .outline-btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.contact-form [aria-invalid="true"] { border-color: #ff7272; }
+.privacy-row input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

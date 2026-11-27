@@ -1,13 +1,23 @@
+html {
+  scrollbar-gutter: stable;
+}
+
 .site-menu {
   position: fixed;
   inset: 0;
   z-index: 90;
+  box-sizing: border-box;
   background: var(--bg-paper);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 120ms ease, visibility 0ms linear 120ms;
+  transition:
+    opacity 120ms ease,
+    visibility 0ms linear 120ms;
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
 }
 
 body.menu-open .site-menu {
@@ -21,7 +31,9 @@ body.menu-open .site-menu {
   width: min(100%, var(--max-width));
   margin: 0 auto;
   padding: 124px 24px 80px;
+  box-sizing: border-box;
   display: grid;
+  grid-template-columns: minmax(0, 920px);
   justify-content: center;
   gap: 28px;
 }
@@ -31,7 +43,9 @@ body.menu-open .site-menu {
   display: inline-flex;
   align-items: center;
   width: min(100%, 920px);
+  min-width: 0;
   min-height: 148px;
+  box-sizing: border-box;
   border: 4px solid transparent;
   text-decoration: none;
   color: var(--ink);
@@ -41,6 +55,7 @@ body.menu-open .site-menu {
   letter-spacing: -0.03em;
   line-height: 0.95;
   padding: 28px 40px 34px 64px;
+  overflow-wrap: anywhere;
   transition: border-color 120ms ease;
 }
 
@@ -89,13 +104,16 @@ body.menu-open .site-menu {
 }
 
 .site-menu-link:focus-visible {
-  outline: none;
+  outline: 2px solid var(--line);
+  outline-offset: 4px;
 }
 
 .site-menu-lang {
   width: min(100%, var(--max-width));
   margin: 0 auto;
   padding: 0 24px 56px;
+  box-sizing: border-box;
   display: none;
   justify-content: center;
+  align-items: center;
 }

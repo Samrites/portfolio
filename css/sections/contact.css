@@ -128,6 +128,11 @@
   padding: 8px 2px;
 }
 
+/* Allow vertical resizing only to prevent horizontal layout shifts. */
+.contact-form textarea {
+  resize: vertical;
+}
+
 .contact-form input:not([type="checkbox"]):focus,
 .contact-form textarea:focus {
   outline: none;
@@ -268,19 +273,39 @@
   0% {
     transform: translateY(0) scale(1);
   }
+
   45% {
     transform: translateY(-12px) scale(1.08);
   }
+
   70% {
     transform: translateY(-7px) scale(1.04);
   }
+
   100% {
     transform: translateY(-9px) scale(1.06);
   }
 }
 
 /* Reserve space for translated validation messages, including on mobile. */
-.field-error, .form-status { display: block; min-height: 3em; line-height: 1.5; overflow-wrap: anywhere; }
-.contact .outline-btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
-.contact-form [aria-invalid="true"] { border-color: #ff7272; }
-.privacy-row input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.field-error,
+.form-status {
+  display: block;
+  min-height: 3em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.contact .outline-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.contact-form [aria-invalid="true"] {
+  border-color: #ff7272;
+}
+
+.privacy-row input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

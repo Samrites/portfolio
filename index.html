@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="img/icons/samri.png" />
-  <title data-i18n="page_title_index">Portfolio | Frontend Developer</title>
+  <title data-i18n="page_title_index">Samrawit Tesfay | Frontend Developer</title>
   <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
@@ -188,7 +188,7 @@
           <div class="project-links">
             <a
               class="project-action-link project-github-link"
-              href="https://github.com/Samrites/join/tree/feature/ai-issue-collector"
+              href="https://github.com/Samrites/join/tree/main"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Join Repository auf GitHub"
@@ -199,7 +199,7 @@
 
             <a
               class="project-action-link project-live-link"
-              href="https://join.example.invalid"
+              href="https://samrawit-tesfay.developerakademie.net/join/index.html"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Join Live Test öffnen"
@@ -238,7 +238,7 @@
 
             <a
               class="project-action-link project-live-link"
-              href="https://el-pollo-loco.example.invalid"
+              href="https://samrawit-tesfay.developerakademie.net/El-Pollo-Loco/index.html"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="El Pollo Loco Live Test öffnen"
@@ -291,7 +291,7 @@
 
             <a
               class="project-action-link project-live-link"
-              href="https://pokédex.example.invalid"
+              href="https://samrawit-tesfay.developerakademie.net/angular-projects/Pokedex/index.html"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Pokedex Live Test öffnen"
@@ -330,7 +330,7 @@
 
             <a
               class="project-action-link project-live-link"
-              href="https://memory.example.invalid/index.html"
+              href="https://samrawit-tesfay.developerakademie.net/dist/index.html#game"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Memory Live Test öffnen"
@@ -344,7 +344,7 @@
         <div class="project-card project-card-image project-card-image-right">
           <div class="project-preview project-preview-image project-preview-image-right" aria-label="Memory Projekt Vorschau">
             <span class="project-image-frame">
-              <img class="project-main-image" src="img/projects/Memory.svg" alt="Memory Projekt Vorschau" />
+              <img class="project-main-image" src="img/projects/Memory.webp" alt="Memory Projekt Vorschau" />
               <img class="project-hover-arrow" src="img/icons/projekt-arrow.svg" alt="" aria-hidden="true" />
             </span>
           </div>
@@ -356,7 +356,7 @@
         <div class="project-card project-card-image">
           <div class="project-preview project-preview-image" aria-label="Poll App Projekt Vorschau">
             <span class="project-image-frame">
-              <img class="project-main-image" src="img/projects/poll-app.svg" alt="Poll App Projekt Vorschau" />
+              <img class="project-main-image" src="img/projects/poll-app.webp" alt="Poll App Projekt Vorschau" />
               <img class="project-hover-arrow" src="img/icons/projekt-arrow.svg" alt="" aria-hidden="true" />
             </span>
           </div>
@@ -383,7 +383,7 @@
 
             <a
               class="project-action-link project-live-link"
-              href="https://poll-app.example.invalid"
+              href="https://samrawit-tesfay.developerakademie.net/angular-projects/PollApp/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Poll App Live Test öffnen"
@@ -422,7 +422,7 @@
 
             <a
               class="project-action-link project-live-link"
-              href="https://xn--code--cuisine-tdb.example.invalid/#/"
+              href="https://samrawit-tesfay.developerakademie.net/angular-projects/browser/#/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Code à Cuisine Live Test öffnen"
@@ -436,7 +436,7 @@
         <div class="project-card project-card-image project-card-image-right">
           <div class="project-preview project-preview-image project-preview-image-right" aria-label="Code à Cuisine Projekt Vorschau">
             <span class="project-image-frame">
-              <img class="project-main-image" src="img/projects/hero.svg" alt="Code à Cuisine Projekt Vorschau" />
+              <img class="project-main-image" src="img/projects/hero.webp" alt="Code à Cuisine Projekt Vorschau" />
               <img class="project-hover-arrow" src="img/icons/projekt-arrow.svg" alt="" aria-hidden="true" />
             </span>
           </div>
@@ -454,7 +454,7 @@
       <form class="contact-form" id="contact-form" novalidate>
         <label>
           <span class="label-text" data-i18n="label_name">Dein Name</span>
-          <input type="text" name="name" required minlength="2" />
+          <input type="text" name="name" required minlength="2" maxlength="100" />
           <span class="field-error" data-error-for="name" aria-live="polite"></span>
         </label>
 
@@ -466,7 +466,7 @@
 
         <label>
           <span class="label-text" data-i18n="label_message">Deine Nachricht</span>
-          <textarea name="message" rows="4" required minlength="10"></textarea>
+          <textarea name="message" rows="4" required minlength="10" maxlength="5000"></textarea>
           <span class="field-error" data-error-for="message" aria-live="polite"></span>
         </label>
 
@@ -479,7 +479,7 @@
 
         <span class="field-error" data-error-for="privacy" aria-live="polite"></span>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        <button class="outline-btn" type="submit" disabled data-i18n="send_message">Send message</button>
+        <button class="outline-btn" type="submit" aria-disabled="true" data-i18n="send_message">Send message</button>
       </form>
 
       <footer class="contact-footer">

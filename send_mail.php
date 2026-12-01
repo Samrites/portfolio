@@ -1,113 +1,93 @@
 <?php
 
-declare(strict_types=1);
+// CORS headers (for Angular / frontend apps)
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type");
+header("Content-Type: application/json; charset=utf-8");
 
-header('Content-Type: application/json; charset=utf-8');
+// ------------------------------------------------------------
+// WICHTIG:
+// Deine eigene Adresse in Zeile 15 setzen!
+// ------------------------------------------------------------
 
-$siteEmail = 'samrites2008@yahoo.com';
+// >>> DEINE EMAIL HIER EINTRAGEN <<<
+$siteEmail = "samrites2008@yahoo.com";
 
-function sendResponse(int $status, bool $success, string $message): void
-{
-    http_response_code($status);
+switch ($_SERVER['REQUEST_METHOD']) {
 
-    echo json_encode([
-        'success' => $success,
-        'message' => $message
-    ], JSON_UNESCAPED_UNICODE);
+    case 'OPTIONS':
+        // Preflight request
+        http_response_code(200);
+        exit;
 
-    exit;
-}
+    case 'POST':
+        // Read raw JSON payload
+        $json = file_get_contents('php://input');
+        $params = json_decode($json);
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Allow: POST');
+        // Saubere JSON-Fehlerprüfung
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Invalid JSON']);
+            exit;
+        }
 
-    sendResponse(405, false, 'Method not allowed');
-}
+        $email = $params->email ?? '';
+        $name = $params->name ?? '';
+        $userMessage = $params->message ?? '';
 
-$rawJson = file_get_contents('php://input');
+        // Basic validation
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || empty($name) || empty($userMessage)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Invalid input data']);
+            exit;
+        }
 
-if ($rawJson === false) {
-    sendResponse(400, false, 'Invalid request');
-}
+        // Sanitize content
+        $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+        $safeEmail = htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
+        $safeMessage = nl2br(htmlspecialchars($userMessage, ENT_QUOTES, 'UTF-8'));
 
-$data = json_decode($rawJson, true);
+        // Empfängeradresse (nutzt die oben definierte Mail)
+        $recipient = $siteEmail;
+        $subject = 'Website Contact Form';
 
-if (!is_array($data)) {
-    sendResponse(400, false, 'Invalid JSON');
-}
+        $mailBody = "
+            <strong>Name:</strong> {$safeName}<br>
+            <strong>Email:</strong> {$safeEmail}<br><br>
+            <strong>Message:</strong><br>
+            {$safeMessage}
+        ";
 
-if (($data['privacy'] ?? false) !== true) {
-    sendResponse(400, false, 'Privacy consent required');
-}
+        // Mail headers
+        $headers = [];
+        $headers[] = 'MIME-Version: 1.0';
+        $headers[] = 'Content-type: text/html; charset=utf-8';
+        $headers[] = 'From: Website Kontakt <' . $siteEmail . '>';
+        $headers[] = 'Reply-To: ' . $email;
+        $headers[] = 'Return-Path: ' . $siteEmail;
 
-$name = $data['name'] ?? '';
-$email = $data['email'] ?? '';
-$message = $data['message'] ?? '';
+        // Send mail
+        $success = mail(
+            $recipient,
+            $subject,
+            $mailBody,
+            implode("\r\n", $headers),
+            '-f ' . $siteEmail
+        );
 
-if (
-    !is_string($name) ||
-    !is_string($email) ||
-    !is_string($message)
-) {
-    sendResponse(400, false, 'Invalid input');
-}
+        if ($success) {
+            echo json_encode(['success' => true]);
+        } else {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'error' => 'Mail delivery failed']);
+        }
 
-$name = trim($name);
-$email = trim($email);
-$message = trim($message);
+        break;
 
-if (
-    strlen($name) < 2 ||
-    strlen($name) > 100 ||
-    !filter_var($email, FILTER_VALIDATE_EMAIL) ||
-    strlen($message) < 10 ||
-    strlen($message) > 5000
-) {
-    sendResponse(400, false, 'Invalid input data');
-}
-
-if (preg_match('/[\r\n]/', $email)) {
-    sendResponse(400, false, 'Invalid email address');
-}
-
-if (!function_exists('mail')) {
-    error_log('Portfolio: PHP mail function unavailable');
-
-    sendResponse(500, false, 'Mail service unavailable');
-}
-
-$subject = 'Neue Nachricht vom Portfolio';
-
-$mailBody =
-    "Neue Nachricht über dein Portfolio\n\n" .
-    "Name: " . $name . "\n" .
-    "E-Mail: " . $email . "\n\n" .
-    "Nachricht:\n" . $message;
-
-$headers = [
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Reply-To: ' . $email
-];
-
-try {
-    $success = mail(
-        $siteEmail,
-        $subject,
-        $mailBody,
-        implode("\r\n", $headers)
-    );
-
-    if (!$success) {
-        error_log('Portfolio: Mail delivery failed');
-
-        sendResponse(500, false, 'Mail delivery failed');
-    }
-
-    sendResponse(200, true, 'Message sent successfully');
-
-} catch (Throwable $error) {
-    error_log('Portfolio mail error: ' . $error->getMessage());
-
-    sendResponse(500, false, 'Server mail error');
+    default:
+        http_response_code(405);
+        echo json_encode(['success' => false, 'error' => 'Method not allowed']);
+        exit;
 }

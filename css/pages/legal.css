@@ -5,8 +5,11 @@ body.legal-page {
   flex-direction: column;
 }
 
+/* LEGAL FOOTER LINKS */
+
 .legal-mini {
   width: min(100%, var(--max-width));
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 0 24px 20px;
   display: flex;
@@ -19,7 +22,15 @@ body.legal-page {
 .legal-mini a {
   color: #c9c9c9;
   text-decoration: none;
+  transition: color 150ms ease;
 }
+
+.legal-mini a:hover,
+.legal-mini a:focus-visible {
+  color: var(--accent);
+}
+
+/* LEGAL CONTENT */
 
 .legal-main {
   flex: 1 0 auto;
@@ -58,12 +69,16 @@ body.legal-page {
 .legal-block p {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  font-size: 1rem;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
+
+/* BACK TO HOME ARROW */
 
 .legal-jump-wrap {
   width: min(100%, var(--max-width));
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 0 24px 22px;
   display: flex;
@@ -93,11 +108,18 @@ body.legal-page {
 }
 
 .legal-jump-home:focus-visible {
-  outline: none;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
+
+/* LEGAL FOOTER */
 
 .contact.legal-contact {
   margin-top: 0;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: none;
+  padding-inline: 0;
 }
 
 .contact.legal-contact::before {
@@ -107,9 +129,63 @@ body.legal-page {
 
 .legal-contact .contact-footer {
   margin-top: 0;
-  padding-top: 58px;
+  padding-top: 36px;
+  padding-bottom: 10px;
 }
 
 .legal-contact .legal-mini {
-  padding-bottom: 26px;
+  padding-bottom: 20px;
+}
+
+/* HIDDEN LEGAL ELEMENTS */
+
+.legal-main[hidden],
+.legal-block[hidden],
+.legal-main h1[hidden],
+.legal-jump-wrap[hidden],
+.legal-contact[hidden] {
+  display: none;
+}
+
+/* MOBILE LEGAL FOOTER */
+
+@media (max-width: 680px) {
+  .contact.legal-contact .contact-footer {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 36px;
+    padding-bottom: 10px;
+    gap: 20px;
+  }
+
+  .legal-contact .footer-actions {
+    width: 100%;
+    align-items: center;
+  }
+
+  .legal-contact .socials {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .legal-contact .legal-mini {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 20px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .legal-jump-home,
+  .legal-mini a {
+    transition: none;
+  }
 }

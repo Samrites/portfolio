@@ -12,7 +12,7 @@ header("Content-Type: application/json; charset=utf-8");
 // ------------------------------------------------------------
 
 // >>> DEINE EMAIL HIER EINTRAGEN <<<
-$siteEmail = "samrites2008@yahoo.com";
+$siteEmail = "liya.tes3@gmail.com";
 
 switch ($_SERVER['REQUEST_METHOD']) {
 

@@ -7,16 +7,20 @@
   <title data-i18n="page_title_index">Samrawit Tesfay | Frontend Developer</title>
   <link rel="stylesheet" href="css/main.css" />
 </head>
+
 <body>
+  <!-- HEADER -->
   <header class="topbar" id="home">
     <div class="topbar-inner">
       <a class="logo" href="#home" aria-label="Zur Startseite">[ST]</a>
+
       <div class="topbar-actions">
         <div class="lang-toggle" aria-label="Sprache wechseln">
           <button class="lang-btn active" type="button" data-lang="de" aria-label="Deutsch">DE</button>
           <span>/</span>
           <button class="lang-btn" type="button" data-lang="en" aria-label="English">EN</button>
         </div>
+
         <button
           class="menu-btn"
           type="button"
@@ -33,49 +37,156 @@
     </div>
   </header>
 
+  <!-- SITE MENU -->
   <div class="site-menu" id="site-menu" aria-hidden="true">
-    <nav class="site-menu-nav" aria-label="Hauptnavigation" data-i18n-aria="menu_nav_aria">
+
+    <nav
+      class="site-menu-nav"
+      aria-label="Hauptnavigation"
+      data-i18n-aria="menu_nav_aria"
+    >
       <a class="site-menu-link" href="#about">
         <span data-i18n="about_title">About me</span>
       </a>
+
       <a class="site-menu-link" href="#skills">
         <span data-i18n="menu_skills">My skills</span>
       </a>
+
       <a class="site-menu-link" href="#portfolio">
         <span data-i18n="portfolio_title">Portfolio</span>
       </a>
     </nav>
+
+    <!-- MENU LANGUAGE SWITCH -->
     <div class="site-menu-lang" aria-label="Sprache wechseln">
       <div class="lang-toggle">
-        <button class="lang-btn" type="button" data-lang="de" aria-label="Deutsch">DE</button>
+        <button
+          class="lang-btn"
+          type="button"
+          data-lang="de"
+          aria-label="Deutsch"
+        >
+          DE
+        </button>
+
         <span>/</span>
-        <button class="lang-btn" type="button" data-lang="en" aria-label="English">EN</button>
+
+        <button
+          class="lang-btn"
+          type="button"
+          data-lang="en"
+          aria-label="English"
+        >
+          EN
+        </button>
+      </div>
+    </div>
+
+    <!-- MENU CONTACT AREA -->
+    <div class="site-menu-contact">
+      <div class="site-menu-contact-inner">
+
+        <div class="site-menu-contact-copy">
+          <a
+            class="site-menu-contact-title"
+            href="#contact"
+            data-i18n="contact_title"
+          >
+            Say Hi!
+          </a>
+
+          <a
+            class="site-menu-contact-email"
+            href="mailto:samrites2008@yahoo.com"
+          >
+            samrites2008@yahoo.com
+          </a>
+        </div>
+
+        <!-- MENU SOCIAL MEDIA -->
+        <div class="site-menu-socials">
+
+          <a
+            href="https://github.com/Samrites"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            data-i18n-aria="aria_social_github"
+          >
+            <img src="img/icons/github-button.svg" alt="" />
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/samrawit-tesfay-a0781b3a9/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            data-i18n-aria="aria_social_linkedin"
+          >
+            <img src="img/icons/linkedin-button.svg" alt="" />
+          </a>
+
+          <a
+            href="mailto:samrites2008@yahoo.com?subject=Portfolio%20Anfrage"
+            aria-label="Email"
+            data-i18n-aria="aria_social_email"
+          >
+            <img src="img/icons/email-button.svg" alt="" />
+          </a>
+
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- MAIN CONTENT -->
   <main id="home-main">
+
+    <!-- HERO SECTION -->
     <section class="hero section">
-      <a class="hero-side" href="#contact-form" aria-label="Zum Kontaktformular springen">samrites2008@yahoo.com</a>
+      <a
+        class="hero-side"
+        href="#contact-form"
+        aria-label="Zum Kontaktformular springen"
+      >
+        samrites2008@yahoo.com
+      </a>
+
       <div class="hero-content">
         <h1>
           Frontend<br />
           Developer
         </h1>
+
         <div class="hero-meta">
           <span class="hero-line"></span>
           <p class="accent">Samrawit Tesfay</p>
         </div>
       </div>
-      <a class="scroll-hint" href="#about" aria-label="Zu About springen" data-i18n-aria="aria_scroll_about">
+
+      <a
+        class="scroll-hint"
+        href="#about"
+        aria-label="Zu About springen"
+        data-i18n-aria="aria_scroll_about"
+      >
         <img src="img/icons/scroll-down.svg" alt="" />
       </a>
     </section>
 
+    <!-- ABOUT ME SECTION -->
     <section class="about section" id="about">
       <h2 class="about-title">
-        <a class="section-title-link" href="#about" data-i18n="about_title">About me</a>
+        <a
+          class="section-title-link"
+          href="#about"
+          data-i18n="about_title"
+        >
+          About me
+        </a>
       </h2>
+
       <div class="about-copy">
         <p data-i18n="about_text">
           Ich entwickle Frontends, die nicht nur gut aussehen, sondern messbar funktionieren:
@@ -84,108 +195,208 @@
           bis zum Release. Mein Ziel ist es, Teams mit hoher Umsetzungsqualitaet und klarer
           Kommunikation zu unterstuetzen.
         </p>
+
         <ul>
           <li>
             <img src="img/icons/house.svg" alt="" />
-            <span data-i18n="based_in">Wohnort: St. Gallen, Schweiz</span>
+            <span data-i18n="based_in">
+              Wohnort: St. Gallen, Schweiz
+            </span>
           </li>
+
           <li>
             <img src="img/icons/laptop_chromebook.svg" alt="" />
-            <span data-i18n="remote_preferred">Remote preferred</span>
+            <span data-i18n="remote_preferred">
+              Remote preferred
+            </span>
           </li>
         </ul>
-        <a class="outline-btn primary-btn" href="#contact" aria-label="Let's talk" data-i18n-aria="lets_talk">
-          <span class="visually-hidden" data-i18n="lets_talk">Let&apos;s talk</span>
+
+        <a
+          class="outline-btn primary-btn"
+          href="#contact"
+          aria-label="Let's talk"
+          data-i18n-aria="lets_talk"
+        >
+          <span class="visually-hidden" data-i18n="lets_talk">
+            Let&apos;s talk
+          </span>
         </a>
       </div>
+
       <div class="about-photo">
-        <img class="about-photo-img" src="img/icons/samri.png" alt="Samrawit Tesfay" />
+        <img
+          class="about-photo-img"
+          src="img/icons/samri.png"
+          alt="Samrawit Tesfay"
+        />
       </div>
     </section>
 
+    <!-- ABOUT ARROW -->
     <div class="section-arrow section-arrow-right about-arrow">
-      <a class="section-arrow-link" href="#skills" aria-label="Zur Skills-Sektion">
+      <a
+        class="section-arrow-link"
+        href="#skills"
+        aria-label="Zur Skills-Sektion"
+      >
         <span class="section-arrow-icon" aria-hidden="true"></span>
       </a>
     </div>
 
+    <!-- SKILLS SECTION -->
     <section class="skills section" id="skills">
       <div class="skills-frame">
-        <img class="skills-title" src="img/icons/myskills-title.svg" alt="My skills" />
+
+        <img
+          class="skills-title"
+          src="img/icons/myskills-title.svg"
+          alt="My skills"
+        />
 
         <ul class="skills-grid" aria-label="Skill list">
+
           <li class="skill-item">
             <img src="img/icons/angular.svg" alt="Angular" />
           </li>
+
           <li class="skill-item">
             <img src="img/icons/typescript.svg" alt="TypeScript" />
           </li>
+
           <li class="skill-item">
             <img src="img/icons/javascript.svg" alt="JavaScript" />
           </li>
+
           <li class="skill-item">
             <img src="img/icons/html.svg" alt="HTML" />
           </li>
+
           <li class="skill-item">
             <img src="img/icons/css.svg" alt="CSS" />
           </li>
+
           <li class="skill-item">
             <img src="img/icons/firebase.svg" alt="Firebase" />
           </li>
+
           <li class="skill-item">
             <img src="img/icons/git.svg" alt="Git" />
           </li>
+
           <li class="skill-item">
             <img src="img/icons/scrum.svg" alt="Scrum" />
           </li>
+
           <li class="skill-item">
             <img src="img/icons/rest-api.svg" alt="REST-API" />
           </li>
+
           <li class="skill-item">
             <img src="img/icons/material-design.svg" alt="Material Design" />
           </li>
+
         </ul>
 
         <p class="skills-bottom-copy">
-          <img src="img/icons/learn-symbol.svg" alt="" aria-hidden="true" />
-          <span data-i18n="skills_prompt_start">Don't see the skill you need?</span>
-          <a class="skills-bottom-contact" href="#contact" data-i18n="skills_contact_link" data-i18n-aria="skills_contact_aria">Contact me</a>
-          <span data-i18n="skills_prompt_end">I'm always ready to learn!</span>
+          <img
+            src="img/icons/learn-symbol.svg"
+            alt=""
+            aria-hidden="true"
+          />
+
+          <span data-i18n="skills_prompt_start">
+            Don't see the skill you need?
+          </span>
+
+          <a
+            class="skills-bottom-contact"
+            href="#contact"
+            data-i18n="skills_contact_link"
+            data-i18n-aria="skills_contact_aria"
+          >
+            Contact me
+          </a>
+
+          <span data-i18n="skills_prompt_end">
+            I'm always ready to learn!
+          </span>
         </p>
       </div>
     </section>
 
+    <!-- PORTFOLIO ARROW -->
     <div class="section-arrow portfolio-arrow">
-      <a class="section-arrow-link" href="#portfolio" aria-label="Zur Portfolio-Sektion">
+      <a
+        class="section-arrow-link"
+        href="#portfolio"
+        aria-label="Zur Portfolio-Sektion"
+      >
         <span class="section-arrow-icon" aria-hidden="true"></span>
       </a>
     </div>
 
+    <!-- PORTFOLIO SECTION -->
     <section class="portfolio section" id="portfolio">
+
       <h2>
-        <a class="section-title-link" href="#portfolio" data-i18n="portfolio_title">Portfolio</a>
+        <a
+          class="section-title-link"
+          href="#portfolio"
+          data-i18n="portfolio_title"
+        >
+          Portfolio
+        </a>
       </h2>
-      <p class="section-lead" data-i18n="portfolio_lead">Eine Auswahl meiner Projekte mit Fokus auf Frontend-Umsetzung und UX.</p>
+
+      <p class="section-lead" data-i18n="portfolio_lead">
+        Eine Auswahl meiner Projekte mit Fokus auf Frontend-Umsetzung und UX.
+      </p>
 
       <!-- PROJEKT 1: JOIN -->
       <div class="project-row">
+
         <div class="project-card project-card-image">
-          <div class="project-preview project-preview-image" aria-label="Join Projekt Vorschau">
+          <div
+            class="project-preview project-preview-image"
+            aria-label="Join Projekt Vorschau"
+          >
             <span class="project-image-frame">
-              <img class="project-main-image" src="img/projects/join.webp" alt="Join Projekt Vorschau" />
-              <img class="project-hover-arrow" src="img/icons/projekt-arrow.svg" alt="" aria-hidden="true" />
+
+              <img
+                class="project-main-image"
+                src="img/projects/join.webp"
+                alt="Join Projekt Vorschau"
+              />
+
+              <img
+                class="project-hover-arrow"
+                src="img/icons/projekt-arrow.svg"
+                alt=""
+                aria-hidden="true"
+              />
+
             </span>
           </div>
         </div>
 
         <article class="project-hover-info">
           <h3>Join</h3>
-          <p class="project-hover-stack">TypeScript | HTML | CSS | Firebase</p>
-          <p class="project-hover-description" data-i18n="project_join_desc">
-            Task-Manager nach dem Kanban-Prinzip. Aufgaben per Drag-and-drop organisieren, Nutzer zuweisen und Kategorien strukturieren.
+
+          <p class="project-hover-stack">
+            TypeScript | HTML | CSS | Firebase
+          </p>
+
+          <p
+            class="project-hover-description"
+            data-i18n="project_join_desc"
+          >
+            Task-Manager nach dem Kanban-Prinzip. Aufgaben per Drag-and-drop
+            organisieren, Nutzer zuweisen und Kategorien strukturieren.
           </p>
 
           <div class="project-links">
+
             <a
               class="project-action-link project-github-link"
               href="https://github.com/Samrites/join/tree/main"
@@ -194,37 +405,58 @@
               aria-label="Join Repository auf GitHub"
               data-i18n-aria="project_join_github_aria"
             >
-              <span aria-hidden="true" data-i18n="project_link_github_label">GitHub</span>
+              <span
+                aria-hidden="true"
+                data-i18n="project_link_github_label"
+              >
+                GitHub
+              </span>
             </a>
 
             <a
               class="project-action-link project-live-link"
-              href="https://samrawit-tesfay.developerakademie.net/join/index.html"
+              href="https://samrawit-dev.ch/join/join/index.html"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Join Live Test öffnen"
               data-i18n-aria="project_join_live_aria"
             >
-              <span aria-hidden="true" data-i18n="project_link_live_label">Live-Test</span>
+              <span
+                aria-hidden="true"
+                data-i18n="project_link_live_label"
+              >
+                Live-Test
+              </span>
             </a>
+
           </div>
         </article>
 
-        <p class="project-count project-count-top">01/06</p>
+        <p class="project-count project-count-top">01/03</p>
       </div>
 
       <!-- PROJEKT 2: EL POLLO LOCO -->
       <div class="project-row reverse">
-        <p class="project-count project-count-top">02/06</p>
+
+        <p class="project-count project-count-top">02/03</p>
 
         <article class="project-hover-info">
           <h3>El Pollo Loco</h3>
-          <p class="project-hover-stack">JavaScript | HTML | CSS</p>
-          <p class="project-hover-description" data-i18n="project_el_pollo_desc">
-            2D Jump-and-Run in Vanilla JavaScript mit Charakteranimationen, Bossfight-Logik und Soundeffekten.
+
+          <p class="project-hover-stack">
+            JavaScript | HTML | CSS
+          </p>
+
+          <p
+            class="project-hover-description"
+            data-i18n="project_el_pollo_desc"
+          >
+            2D Jump-and-Run in Vanilla JavaScript mit Charakteranimationen,
+            Bossfight-Logik und Soundeffekten.
           </p>
 
           <div class="project-links">
+
             <a
               class="project-action-link project-github-link"
               href="https://github.com/Samrites/El-Pollo-Loco"
@@ -233,182 +465,102 @@
               aria-label="El Pollo Loco Repository auf GitHub"
               data-i18n-aria="project_el_pollo_github_aria"
             >
-              <span aria-hidden="true" data-i18n="project_link_github_label">GitHub</span>
+              <span
+                aria-hidden="true"
+                data-i18n="project_link_github_label"
+              >
+                GitHub
+              </span>
             </a>
 
             <a
               class="project-action-link project-live-link"
-              href="https://samrawit-tesfay.developerakademie.net/El-Pollo-Loco/index.html"
+              href="https://samrawit-dev.ch/El-Pollo-Loco/index.html"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="El Pollo Loco Live Test öffnen"
               data-i18n-aria="project_el_pollo_live_aria"
             >
-              <span aria-hidden="true" data-i18n="project_link_live_label">Live-Test</span>
+              <span
+                aria-hidden="true"
+                data-i18n="project_link_live_label"
+              >
+                Live-Test
+              </span>
             </a>
+
           </div>
         </article>
 
         <div class="project-card project-card-image project-card-image-right">
-          <div class="project-preview project-preview-image project-preview-image-right" aria-label="El Pollo Loco Projekt Vorschau">
+          <div
+            class="project-preview project-preview-image project-preview-image-right"
+            aria-label="El Pollo Loco Projekt Vorschau"
+          >
             <span class="project-image-frame">
-              <img class="project-main-image" src="img/projects/el-pollo-loco.webp" alt="El Pollo Loco Projekt Vorschau" />
-              <img class="project-hover-arrow" src="img/icons/projekt-arrow.svg" alt="" aria-hidden="true" />
+
+              <img
+                class="project-main-image"
+                src="img/projects/el-pollo-loco.webp"
+                alt="El Pollo Loco Projekt Vorschau"
+              />
+
+              <img
+                class="project-hover-arrow"
+                src="img/icons/projekt-arrow.svg"
+                alt=""
+                aria-hidden="true"
+              />
+
             </span>
           </div>
         </div>
       </div>
 
-      <!-- PROJEKT 3: POKEDEX -->
+      <!-- PROJEKT 3: CODE A CUISINE -->
       <div class="project-row">
+
         <div class="project-card project-card-image">
-          <div class="project-preview project-preview-image" aria-label="Pokedex Projekt Vorschau">
+          <div
+            class="project-preview project-preview-image"
+            aria-label="Code à Cuisine Projekt Vorschau"
+          >
             <span class="project-image-frame">
-              <img class="project-main-image" src="img/projects/pokedex.webp" alt="Pokedex Projekt Vorschau" />
-              <img class="project-hover-arrow" src="img/icons/projekt-arrow.svg" alt="" aria-hidden="true" />
+
+              <img
+                class="project-main-image"
+                src="img/projects/hero.webp"
+                alt="Code à Cuisine Projekt Vorschau"
+              />
+
+              <img
+                class="project-hover-arrow"
+                src="img/icons/projekt-arrow.svg"
+                alt=""
+                aria-hidden="true"
+              />
+
             </span>
           </div>
         </div>
-
-        <article class="project-hover-info">
-          <h3>Pokedex</h3>
-          <p class="project-hover-stack">JavaScript | HTML | CSS | REST API</p>
-          <p class="project-hover-description" data-i18n="project_pokedex_desc">
-            Pokedex mit externer API: Pokemon laden, filtern und Detailansichten in einer klaren UI anzeigen.
-          </p>
-
-          <div class="project-links">
-            <a
-              class="project-action-link project-github-link"
-              href="https://github.com/Samrites/pokedex_project"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Pokedex Repository auf GitHub"
-              data-i18n-aria="project_pokedex_github_aria"
-            >
-              <span aria-hidden="true" data-i18n="project_link_github_label">GitHub</span>
-            </a>
-
-            <a
-              class="project-action-link project-live-link"
-              href="https://samrawit-tesfay.developerakademie.net/angular-projects/Pokedex/index.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Pokedex Live Test öffnen"
-              data-i18n-aria="project_pokedex_live_aria"
-            >
-              <span aria-hidden="true" data-i18n="project_link_live_label">Live-Test</span>
-            </a>
-          </div>
-        </article>
-
-        <p class="project-count project-count-top">03/06</p>
-      </div>
-
-      <!-- PROJEKT 4: MEMORY -->
-      <div class="project-row reverse">
-        <p class="project-count project-count-top">04/06</p>
-
-        <article class="project-hover-info">
-          <h3>Memory</h3>
-          <p class="project-hover-stack">Angular | TypeScript | HTML | SCSS</p>
-          <p class="project-hover-description" data-i18n="project_memory_desc">
-            Interaktives Memory-Spiel auf Basis von Angular mit klarer Nutzerfuehrung.
-          </p>
-
-          <div class="project-links">
-            <a
-              class="project-action-link project-github-link"
-              href="https://github.com/Samrites/memory-project"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Memory Repository auf GitHub"
-              data-i18n-aria="project_memory_github_aria"
-            >
-              <span aria-hidden="true" data-i18n="project_link_github_label">GitHub</span>
-            </a>
-
-            <a
-              class="project-action-link project-live-link"
-              href="https://samrawit-tesfay.developerakademie.net/dist/index.html#game"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Memory Live Test öffnen"
-              data-i18n-aria="project_memory_live_aria"
-            >
-              <span aria-hidden="true" data-i18n="project_link_live_label">Live-Test</span>
-            </a>
-          </div>
-        </article>
-
-        <div class="project-card project-card-image project-card-image-right">
-          <div class="project-preview project-preview-image project-preview-image-right" aria-label="Memory Projekt Vorschau">
-            <span class="project-image-frame">
-              <img class="project-main-image" src="img/projects/Memory.webp" alt="Memory Projekt Vorschau" />
-              <img class="project-hover-arrow" src="img/icons/projekt-arrow.svg" alt="" aria-hidden="true" />
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJEKT 5: POLL APP -->
-      <div class="project-row">
-        <div class="project-card project-card-image">
-          <div class="project-preview project-preview-image" aria-label="Poll App Projekt Vorschau">
-            <span class="project-image-frame">
-              <img class="project-main-image" src="img/projects/poll-app.webp" alt="Poll App Projekt Vorschau" />
-              <img class="project-hover-arrow" src="img/icons/projekt-arrow.svg" alt="" aria-hidden="true" />
-            </span>
-          </div>
-        </div>
-
-        <article class="project-hover-info">
-          <h3>Poll App</h3>
-          <p class="project-hover-stack">Angular | TypeScript | HTML | SCSS | Supabase</p>
-          <p class="project-hover-description" data-i18n="project_poll_app_desc">
-            Interaktive Umfrage-App auf Basis von Angular mit klarer Nutzerfuehrung und integrierter Supabase-Anbindung.
-          </p>
-
-          <div class="project-links">
-            <a
-              class="project-action-link project-github-link"
-              href="https://github.com/Samrites/PollApp"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Poll App Repository auf GitHub"
-              data-i18n-aria="project_poll_app_github_aria"
-            >
-              <span aria-hidden="true" data-i18n="project_link_github_label">GitHub</span>
-            </a>
-
-            <a
-              class="project-action-link project-live-link"
-              href="https://samrawit-tesfay.developerakademie.net/angular-projects/PollApp/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Poll App Live Test öffnen"
-              data-i18n-aria="project_poll_app_live_aria"
-            >
-              <span aria-hidden="true" data-i18n="project_link_live_label">Live-Test</span>
-            </a>
-          </div>
-        </article>
-
-        <p class="project-count project-count-top">05/06</p>
-      </div>
-
-      <!-- PROJEKT 6: CODE A CUISINE -->
-      <div class="project-row reverse">
-        <p class="project-count project-count-top">06/06</p>
 
         <article class="project-hover-info">
           <h3>Code à Cuisine</h3>
-          <p class="project-hover-stack">Angular | TypeScript | HTML | SCSS | Firebase | n8n</p>
-          <p class="project-hover-description" data-i18n="project_code_a_cuisine_desc">
-            KI-gestuetzter Rezeptgenerator auf Basis von Angular mit integrierten n8n-Workflows und Firebase-Anbindung.
+
+          <p class="project-hover-stack">
+            Angular | TypeScript | HTML | SCSS | Firebase | n8n
+          </p>
+
+          <p
+            class="project-hover-description"
+            data-i18n="project_code_a_cuisine_desc"
+          >
+            KI-gestuetzter Rezeptgenerator auf Basis von Angular mit
+            integrierten n8n-Workflows und Firebase-Anbindung.
           </p>
 
           <div class="project-links">
+
             <a
               class="project-action-link project-github-link"
               href="https://github.com/Samrites/Code-Cuisine"
@@ -417,188 +569,482 @@
               aria-label="Code à Cuisine Repository auf GitHub"
               data-i18n-aria="project_code_a_cuisine_github_aria"
             >
-              <span aria-hidden="true" data-i18n="project_link_github_label">GitHub</span>
+              <span
+                aria-hidden="true"
+                data-i18n="project_link_github_label"
+              >
+                GitHub
+              </span>
             </a>
 
             <a
               class="project-action-link project-live-link"
-              href="https://samrawit-tesfay.developerakademie.net/angular-projects/browser/#/"
+              href="https://samrawit-dev.ch/code-cuisine/#/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Code à Cuisine Live Test öffnen"
               data-i18n-aria="project_code_a_cuisine_live_aria"
             >
-              <span aria-hidden="true" data-i18n="project_link_live_label">Live-Test</span>
+              <span
+                aria-hidden="true"
+                data-i18n="project_link_live_label"
+              >
+                Live-Test
+              </span>
             </a>
+
           </div>
         </article>
 
-        <div class="project-card project-card-image project-card-image-right">
-          <div class="project-preview project-preview-image project-preview-image-right" aria-label="Code à Cuisine Projekt Vorschau">
-            <span class="project-image-frame">
-              <img class="project-main-image" src="img/projects/hero.webp" alt="Code à Cuisine Projekt Vorschau" />
-              <img class="project-hover-arrow" src="img/icons/projekt-arrow.svg" alt="" aria-hidden="true" />
-            </span>
-          </div>
-        </div>
+        <p class="project-count project-count-top">03/03</p>
       </div>
     </section>
 
+    <!-- CONTACT SECTION -->
     <section class="contact section" id="contact">
+
       <h2>
-        <a class="section-title-link" href="#contact" data-i18n="contact_title">Say Hi!</a>
+        <a
+          class="section-title-link"
+          href="#contact"
+          data-i18n="contact_title"
+        >
+          Say Hi!
+        </a>
       </h2>
 
-      <p class="contact-lead" data-i18n="contact_lead">Du suchst Unterstuetzung fuer ein Frontend-Projekt? Schreib mir.</p>
+      <p class="contact-lead" data-i18n="contact_lead">
+        Du suchst Unterstuetzung fuer ein Frontend-Projekt? Schreib mir.
+      </p>
 
+      <!-- CONTACT FORM -->
       <form class="contact-form" id="contact-form" novalidate>
+
         <label>
-          <span class="label-text" data-i18n="label_name">Dein Name</span>
-          <input type="text" name="name" required minlength="2" maxlength="100" />
-          <span class="field-error" data-error-for="name" aria-live="polite"></span>
+          <span class="label-text" data-i18n="label_name">
+            Dein Name
+          </span>
+
+          <input
+            type="text"
+            name="name"
+            required
+            minlength="2"
+            maxlength="100"
+          />
+
+          <span
+            class="field-error"
+            data-error-for="name"
+            aria-live="polite"
+          ></span>
         </label>
 
         <label>
-          <span class="label-text" data-i18n="label_email">Deine E-Mail</span>
-          <input type="email" name="email" required />
-          <span class="field-error" data-error-for="email" aria-live="polite"></span>
+          <span class="label-text" data-i18n="label_email">
+            Deine E-Mail
+          </span>
+
+          <input
+            type="email"
+            name="email"
+            required
+          />
+
+          <span
+            class="field-error"
+            data-error-for="email"
+            aria-live="polite"
+          ></span>
         </label>
 
         <label>
-          <span class="label-text" data-i18n="label_message">Deine Nachricht</span>
-          <textarea name="message" rows="4" required minlength="10" maxlength="5000"></textarea>
-          <span class="field-error" data-error-for="message" aria-live="polite"></span>
+          <span class="label-text" data-i18n="label_message">
+            Deine Nachricht
+          </span>
+
+          <textarea
+            name="message"
+            rows="4"
+            required
+            minlength="10"
+            maxlength="5000"
+          ></textarea>
+
+          <span
+            class="field-error"
+            data-error-for="message"
+            aria-live="polite"
+          ></span>
         </label>
 
         <label class="privacy-row">
-          <input type="checkbox" name="privacy" required />
+
+          <input
+            type="checkbox"
+            name="privacy"
+            required
+          />
+
           <span data-i18n-html="privacy_text_html">
-            Ich habe die <a class="privacy-link" href="#/datenschutz">Datenschutzerklaerung</a> gelesen und stimme zu.
+            Ich habe die
+            <a class="privacy-link" href="#/datenschutz">
+              Datenschutzerklaerung
+            </a>
+            gelesen und stimme zu.
           </span>
         </label>
 
-        <span class="field-error" data-error-for="privacy" aria-live="polite"></span>
-        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        <button class="outline-btn" type="submit" aria-disabled="true" data-i18n="send_message">Send message</button>
+        <span
+          class="field-error"
+          data-error-for="privacy"
+          aria-live="polite"
+        ></span>
+
+        <p
+          class="form-status"
+          id="form-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <button
+          class="outline-btn"
+          type="submit"
+          aria-disabled="true"
+          data-i18n="send_message"
+        >
+          Send message
+        </button>
+
       </form>
 
-      <footer class="contact-footer">
-        <p>[ST] &copy; 2026</p>
-
-        <div class="footer-actions">
-          <a class="to-top-btn" href="#home" aria-label="Nach oben">
-            <img src="img/icons/arrow-up.svg" alt="" aria-hidden="true" />
+      <!-- MAIN FOOTER -->
+      <div class="contact-footer mentor-footer">
+  <div class="footer-brand">
+    <span class="footer-logo">[ST]</span>
+    <a class="footer-email" href="mailto:samrites2008@yahoo.com">samrites2008@yahoo.com</a>
+    <p class="footer-copyright">&copy; 2026</p>
+  </div>
+  <div class="footer-actions">
+<a
+            class="to-top-btn"
+            href="#home"
+            aria-label="Nach oben"
+          >
+            <img
+              src="img/icons/arrow-up.svg"
+              alt=""
+              aria-hidden="true"
+            />
           </a>
-
-          <div class="socials">
-            <a class="social-icon" href="https://github.com/Samrites" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-i18n-aria="aria_social_github">
+<div class="socials">
+<a
+              class="social-icon"
+              href="https://github.com/Samrites"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              data-i18n-aria="aria_social_github"
+            >
               <img src="img/icons/github-button.svg" alt="" />
             </a>
-
-            <a class="social-icon" href="https://www.linkedin.com/in/samrawit-tesfay-a0781b3a9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-i18n-aria="aria_social_linkedin">
-              <img src="img/icons/linkedin-button.svg" alt="" />
-            </a>
-
-            <a class="social-icon" href="mailto:samrites2008@yahoo.com?subject=Portfolio%20Anfrage" aria-label="Email" data-i18n-aria="aria_social_email">
+<a
+              class="social-icon"
+              href="mailto:samrites2008@yahoo.com?subject=Portfolio%20Anfrage"
+              aria-label="Email"
+              data-i18n-aria="aria_social_email"
+            >
               <img src="img/icons/email-button.svg" alt="" />
             </a>
-          </div>
-        </div>
-      </footer>
+<a
+              class="social-icon"
+              href="https://www.linkedin.com/in/samrawit-tesfay-a0781b3a9/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              data-i18n-aria="aria_social_linkedin"
+            >
+              <img src="img/icons/linkedin-button.svg" alt="" />
+            </a>
+</div>
+<nav class="legal-mini" aria-label="Rechtliches">
 
-      <nav class="legal-mini" aria-label="Rechtliches">
-        <a href="#/impressum" data-i18n="legal_imprint">Impressum</a>
+        <a href="#/impressum" data-i18n="legal_imprint">
+          Impressum
+        </a>
+
         <span>|</span>
-        <a href="#/datenschutz" data-i18n="legal_privacy">Datenschutz</a>
+
+        <a href="#/datenschutz" data-i18n="legal_privacy">
+          Datenschutz
+        </a>
+
       </nav>
+  </div>
+</div>
     </section>
   </main>
 
-  <section class="legal-main section" id="legal-main-view" hidden aria-hidden="true">
-    <h1 data-legal-screen="impressum" data-i18n-html="imprint_h1_html">Impressum</h1>
+  <!-- LEGAL NOTES -->
+  <section
+    class="legal-main section"
+    id="legal-main-view"
+    hidden
+    aria-hidden="true"
+  >
+
+    <h1
+      data-legal-screen="impressum"
+      data-i18n-html="imprint_h1_html"
+    >
+      Impressum
+    </h1>
 
     <section class="legal-block" data-legal-screen="impressum">
-      <h2 data-i18n="imprint_section_1_title">Angaben gemaess Paragraph 5 TMG</h2>
-      <p data-i18n-html="imprint_section_1_body_html">Samrawit Tesfay<br />Stückelbergstrasse 7<br />9000 St. Gallen<br />Schweiz</p>
+
+      <h2 data-i18n="imprint_section_1_title">
+        Angaben gemaess Paragraph 5 TMG
+      </h2>
+
+      <p data-i18n-html="imprint_section_1_body_html">
+        Samrawit Tesfay<br />
+        Stückelbergstrasse 7<br />
+        9000 St. Gallen<br />
+        Schweiz
+      </p>
+
     </section>
 
     <section class="legal-block" data-legal-screen="impressum">
-      <h2 data-i18n="imprint_section_2_title">Kontakt</h2>
-      <p data-i18n-html="imprint_section_2_body_html">Telefon: +41 76 451 67 24<br />E-Mail: samrites2008@yahoo.com</p>
+
+      <h2 data-i18n="imprint_section_2_title">
+        Kontakt
+      </h2>
+
+      <p data-i18n-html="imprint_section_2_body_html">
+        Telefon: +41 76 451 67 24<br />
+        E-Mail: samrites2008@yahoo.com
+      </p>
+
     </section>
 
     <section class="legal-block" data-legal-screen="impressum">
-      <h2 data-i18n="imprint_section_3_title">Verantwortlich fuer den Inhalt</h2>
-      <p data-i18n-html="imprint_section_3_body_html">Samrawit Tesfay<br />Stückelbergstrasse 7<br />9000 St. Gallen</p>
+
+      <h2 data-i18n="imprint_section_3_title">
+        Verantwortlich fuer den Inhalt
+      </h2>
+
+      <p data-i18n-html="imprint_section_3_body_html">
+        Samrawit Tesfay<br />
+        Stückelbergstrasse 7<br />
+        9000 St. Gallen
+      </p>
+
     </section>
 
     <section class="legal-block" data-legal-screen="impressum">
-      <h2 data-i18n="imprint_section_4_title">Haftungshinweis</h2>
-      <p data-i18n="imprint_section_4_body">Trotz sorgfaeltiger inhaltlicher Kontrolle uebernehmen wir keine Haftung fuer die Inhalte externer Links. Fuer den Inhalt der verlinkten Seiten sind ausschliesslich deren Betreiber verantwortlich.</p>
+
+      <h2 data-i18n="imprint_section_4_title">
+        Haftungshinweis
+      </h2>
+
+      <p data-i18n="imprint_section_4_body">
+        Trotz sorgfaeltiger inhaltlicher Kontrolle uebernehmen wir keine
+        Haftung fuer die Inhalte externer Links. Fuer den Inhalt der
+        verlinkten Seiten sind ausschliesslich deren Betreiber verantwortlich.
+      </p>
+
     </section>
 
-    <h1 data-legal-screen="datenschutz" data-i18n-html="privacy_h1_html" hidden>Datenschutz-<br />erklaerung</h1>
+    <!-- DATENSCHUTZ -->
+    <h1
+      data-legal-screen="datenschutz"
+      data-i18n-html="privacy_h1_html"
+      hidden
+    >
+      Datenschutz-<br />erklaerung
+    </h1>
 
-    <section class="legal-block" data-legal-screen="datenschutz" hidden>
-      <h2 data-i18n="privacy_section_1_title">1. Allgemeine Hinweise</h2>
-      <p data-i18n="privacy_section_1_body">Der Schutz deiner persoenlichen Daten ist wichtig. Diese Webseite verarbeitet nur die Daten, die fuer den Betrieb und die Kontaktaufnahme erforderlich sind.</p>
+    <section
+      class="legal-block"
+      data-legal-screen="datenschutz"
+      hidden
+    >
+
+      <h2 data-i18n="privacy_section_1_title">
+        1. Allgemeine Hinweise
+      </h2>
+
+      <p data-i18n="privacy_section_1_body">
+        Der Schutz deiner persoenlichen Daten ist wichtig. Diese Webseite
+        verarbeitet nur die Daten, die fuer den Betrieb und die
+        Kontaktaufnahme erforderlich sind.
+      </p>
+
     </section>
 
-    <section class="legal-block" data-legal-screen="datenschutz" hidden>
-      <h2 data-i18n="privacy_section_2_title">2. Verantwortliche Stelle</h2>
-      <p data-i18n-html="privacy_section_2_body_html">Samrawit Tesfay<br />Stückelbergstrasse 7<br />9000 St. Gallen<br />E-Mail: samrites2008@yahoo.com</p>
+    <section
+      class="legal-block"
+      data-legal-screen="datenschutz"
+      hidden
+    >
+
+      <h2 data-i18n="privacy_section_2_title">
+        2. Verantwortliche Stelle
+      </h2>
+
+      <p data-i18n-html="privacy_section_2_body_html">
+        Samrawit Tesfay<br />
+        Stückelbergstrasse 7<br />
+        9000 St. Gallen<br />
+        E-Mail: samrites2008@yahoo.com
+      </p>
+
     </section>
 
-    <section class="legal-block" data-legal-screen="datenschutz" hidden>
-      <h2 data-i18n="privacy_section_3_title">3. Verarbeitung im Kontaktformular</h2>
-      <p data-i18n="privacy_section_3_body">Wenn du das Kontaktformular nutzt, werden Name, E-Mail-Adresse und Nachricht verarbeitet, um deine Anfrage zu beantworten. Die Verarbeitung erfolgt auf Grundlage deiner Einwilligung.</p>
+    <section
+      class="legal-block"
+      data-legal-screen="datenschutz"
+      hidden
+    >
+
+      <h2 data-i18n="privacy_section_3_title">
+        3. Verarbeitung im Kontaktformular
+      </h2>
+
+      <p data-i18n="privacy_section_3_body">
+        Wenn du das Kontaktformular nutzt, werden Name, E-Mail-Adresse
+        und Nachricht verarbeitet, um deine Anfrage zu beantworten.
+        Die Verarbeitung erfolgt auf Grundlage deiner Einwilligung.
+      </p>
+
     </section>
 
-    <section class="legal-block" data-legal-screen="datenschutz" hidden>
-      <h2 data-i18n="privacy_section_4_title">4. Speicherdauer</h2>
-      <p data-i18n="privacy_section_4_body">Daten aus Kontaktanfragen werden nur so lange gespeichert, wie es fuer die Bearbeitung der Anfrage erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen.</p>
+    <section
+      class="legal-block"
+      data-legal-screen="datenschutz"
+      hidden
+    >
+
+      <h2 data-i18n="privacy_section_4_title">
+        4. Speicherdauer
+      </h2>
+
+      <p data-i18n="privacy_section_4_body">
+        Daten aus Kontaktanfragen werden nur so lange gespeichert,
+        wie es fuer die Bearbeitung der Anfrage erforderlich ist
+        oder gesetzliche Aufbewahrungspflichten bestehen.
+      </p>
+
     </section>
 
-    <section class="legal-block" data-legal-screen="datenschutz" hidden>
-      <h2 data-i18n="privacy_section_5_title">5. Deine Rechte</h2>
-      <p data-i18n="privacy_section_5_body">Du hast das Recht auf Auskunft, Berichtigung, Loeschung, Einschraenkung der Verarbeitung, Datenuebertragbarkeit sowie Widerspruch gegen die Verarbeitung deiner Daten.</p>
+    <section
+      class="legal-block"
+      data-legal-screen="datenschutz"
+      hidden
+    >
+
+      <h2 data-i18n="privacy_section_5_title">
+        5. Deine Rechte
+      </h2>
+
+      <p data-i18n="privacy_section_5_body">
+        Du hast das Recht auf Auskunft, Berichtigung, Loeschung,
+        Einschraenkung der Verarbeitung, Datenuebertragbarkeit sowie
+        Widerspruch gegen die Verarbeitung deiner Daten.
+      </p>
+
     </section>
   </section>
 
-  <div class="legal-jump-wrap" id="legal-jump-wrap" hidden aria-hidden="true">
-    <a class="legal-jump-home" href="#/" aria-label="Zur Hauptseite zum Hero" data-i18n-aria="aria_back_to_home">
-      <img src="img/icons/7. arrow.svg" alt="" aria-hidden="true" />
+  <!-- BACK TO HOME -->
+  <div
+    class="legal-jump-wrap"
+    id="legal-jump-wrap"
+    hidden
+    aria-hidden="true"
+  >
+
+    <a
+      class="legal-jump-home"
+      href="#/"
+      aria-label="Zur Hauptseite zum Hero"
+      data-i18n-aria="aria_back_to_home"
+    >
+      <img
+        src="img/icons/7. arrow.svg"
+        alt=""
+        aria-hidden="true"
+      />
     </a>
+
   </div>
 
-  <footer class="contact legal-contact" id="legal-footer" hidden aria-hidden="true">
-    <div class="contact-footer">
-      <p>[ST] &copy; 2026</p>
+  <!-- LEGAL FOOTER -->
+  <footer
+    class="contact legal-contact"
+    id="legal-footer"
+    hidden
+    aria-hidden="true"
+  >
 
-      <div class="footer-actions">
-        <div class="socials">
-          <a class="social-icon" href="https://github.com/Samrites" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-i18n-aria="aria_social_github">
+    <div class="contact-footer mentor-footer">
+  <div class="footer-brand">
+    <span class="footer-logo">[ST]</span>
+    <a class="footer-email" href="mailto:samrites2008@yahoo.com">samrites2008@yahoo.com</a>
+    <p class="footer-copyright">&copy; 2026</p>
+  </div>
+  <div class="footer-actions">
+
+<div class="socials">
+<a
+            class="social-icon"
+            href="https://github.com/Samrites"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            data-i18n-aria="aria_social_github"
+          >
             <img src="img/icons/github-button.svg" alt="" />
           </a>
-
-          <a class="social-icon" href="https://www.linkedin.com/in/samrawit-tesfay-a0781b3a9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-i18n-aria="aria_social_linkedin">
-            <img src="img/icons/linkedin-button.svg" alt="" />
-          </a>
-
-          <a class="social-icon" href="mailto:samrites2008@yahoo.com?subject=Portfolio%20Anfrage" aria-label="Email" data-i18n-aria="aria_social_email">
+<a
+            class="social-icon"
+            href="mailto:samrites2008@yahoo.com?subject=Portfolio%20Anfrage"
+            aria-label="Email"
+            data-i18n-aria="aria_social_email"
+          >
             <img src="img/icons/email-button.svg" alt="" />
           </a>
-        </div>
-      </div>
-    </div>
+<a
+            class="social-icon"
+            href="https://www.linkedin.com/in/samrawit-tesfay-a0781b3a9/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            data-i18n-aria="aria_social_linkedin"
+          >
+            <img src="img/icons/linkedin-button.svg" alt="" />
+          </a>
+</div>
+<nav class="legal-mini" aria-label="Rechtliches">
 
-    <nav class="legal-mini" aria-label="Rechtliches">
-      <a href="#/impressum" data-i18n="legal_imprint">Impressum</a>
+      <a href="#/impressum" data-i18n="legal_imprint">
+        Impressum
+      </a>
+
       <span>|</span>
-      <a href="#/datenschutz" data-i18n="legal_privacy">Datenschutz</a>
+
+      <a href="#/datenschutz" data-i18n="legal_privacy">
+        Datenschutz
+      </a>
+
     </nav>
+  </div>
+</div>
   </footer>
 
+  <!-- JAVASCRIPT -->
   <script src="js/language.js"></script>
   <script src="js/menu.js"></script>
   <script src="js/contact-form.js"></script>
@@ -608,5 +1054,6 @@
   <script src="js/portfolio.js"></script>
   <script src="js/router.js"></script>
   <script src="js/script.js"></script>
+
 </body>
 </html>

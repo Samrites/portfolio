@@ -1,6 +1,6 @@
 const CONTACT_FIELD_NAMES = ["name", "email", "message", "privacy"];
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+const EMAIL_PATTERN = /^[a-z0-9_+%!-]+(?:\.[a-z0-9_+%!-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}$/i;
 
 const translate = (key) => (window.t ? window.t(key) : key);
 
@@ -42,6 +42,8 @@ const setFieldError = (form, fieldName, message) => {
 
   if (errorEl) {
     errorEl.textContent = message;
+    const control = form.elements.namedItem(fieldName);
+    if (control) control.setAttribute("aria-invalid", String(Boolean(message)));
   }
 };
 
@@ -113,7 +115,8 @@ const updateSubmitState = (submitButton, controls, isSending = false) => {
     return;
   }
 
-  submitButton.disabled = isSending || !isFormValid(controls);
+  submitButton.disabled = isSending;
+  submitButton.setAttribute("aria-disabled", String(isSending || !isFormValid(controls)));
 };
 
 const showFormStatus = (statusEl, message, type) => {
@@ -214,6 +217,7 @@ const getContactPayload = (controls) => ({
   name: controls.name.value.trim(),
   email: controls.email.value.trim(),
   message: controls.message.value.trim(),
+  privacy: controls.privacy.checked,
 });
 
 const readJsonResponse = async (response) => {
@@ -236,7 +240,7 @@ const sendContactRequest = async (payload) => {
   const result = await readJsonResponse(response);
 
   if (!response.ok || !result || !result.success) {
-    throw new Error("Mail delivery failed");
+    throw new Error(`Mail delivery failed (HTTP ${response.status})`);
   }
 
   return result;

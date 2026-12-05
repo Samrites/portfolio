@@ -1,6 +1,4 @@
-/* ==========================================
-   ABOUT SECTION
-========================================== */
+/* ABOUT SECTION */
 
 .about {
   display: grid;
@@ -12,9 +10,7 @@
   align-items: start;
 }
 
-/* ==========================================
-   ABOUT TITLE
-========================================== */
+/* ABOUT TITLE */
 
 .about-title {
   grid-area: title;
@@ -36,9 +32,7 @@
   white-space: nowrap;
 }
 
-/* ==========================================
-   ABOUT TEXT
-========================================== */
+/* ABOUT TEXT */
 
 .about-copy {
   grid-area: copy;
@@ -73,9 +67,7 @@
   height: 24px;
 }
 
-/* ==========================================
-   PROFILE PHOTO
-========================================== */
+/* PROFILE PHOTO */
 
 .about-photo {
   --about-frame-offset: 16px;
@@ -88,30 +80,21 @@
   isolation: isolate;
 }
 
-/* ==========================================
-   PROFILE PHOTO IMAGE
-========================================== */
+/* PROFILE PHOTO IMAGE */
 
 .about-photo-img {
   width: 100%;
   height: 100%;
   border: 0;
-
-  /* Ganzes Foto anzeigen, ohne Kopf abzuschneiden */
   object-fit: contain;
   object-position: center;
-
   display: block;
   position: relative;
   z-index: 1;
-
-  /* Normale Helligkeit */
   filter: brightness(1);
 }
 
-/* ==========================================
-   PHOTO HOVER FRAME
-========================================== */
+/* PHOTO ANIMATION FRAME */
 
 .about-photo::after {
   content: "";
@@ -124,13 +107,18 @@
   border: 3px solid var(--line);
   opacity: 0;
   transform: translate(0, 0);
-  transition: opacity 120ms ease, transform 120ms ease;
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
   pointer-events: none;
   z-index: 2;
 }
 
+/* DESKTOP HOVER AND TOUCH ANIMATION */
+
 .about-photo:hover::after,
-.about-photo:focus-within::after {
+.about-photo:focus-within::after,
+.about-photo:active::after {
   opacity: 1;
   transform: translate(
     var(--about-frame-offset),
@@ -138,17 +126,13 @@
   );
 }
 
-/* ==========================================
-   ABOUT BUTTON
-========================================== */
+/* ABOUT BUTTON */
 
 .about .primary-btn {
   margin-left: clamp(130px, 18vw, 320px);
 }
 
-/* ==========================================
-   PHOTO PLACEHOLDER
-========================================== */
+/* PHOTO PLACEHOLDER */
 
 .photo-placeholder {
   width: min(100%, 300px);
@@ -162,11 +146,9 @@
   font-weight: 500;
 }
 
-/* ==========================================
-   RESPONSIVE DESIGN
-========================================== */
+/* TABLET DESIGN */
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .about {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -183,6 +165,7 @@
   }
 
   .about-photo {
+    --about-frame-offset: 10px;
     justify-self: center;
     transform: none;
     width: min(100%, 430px);
@@ -193,17 +176,135 @@
   }
 }
 
-@media (max-width: 480px) {
-  .about-title {
-    min-height: auto;
-    font-size: clamp(2.5rem, 11vw, 3.5rem);
+/* MOBILE ABOUT */
+
+@media (max-width: 680px) {
+  .section.about {
+    padding-top: 28px;
+    padding-bottom: 28px;
+    gap: 16px;
   }
 
-  .about-photo {
+  .about .about-title {
     width: 100%;
+    min-height: 0;
+    margin: 0;
+    justify-self: center;
+    text-align: center;
+    font-size: clamp(2rem, 9vw, 2.9rem);
+    line-height: 1.05;
   }
 
+  .about .about-title .section-title-link {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .about .about-copy {
+    min-width: 0;
+  }
+
+  .about .about-copy p {
+    max-width: 100%;
+    margin: 0 0 14px;
+    font-size: clamp(1rem, 4.5vw, 1.2rem);
+    line-height: 1.35;
+  }
+
+  .about .about-copy ul {
+    margin: 0 0 16px;
+    gap: 10px;
+  }
+
+  .about .about-copy li {
+    gap: 10px;
+    font-size: 1rem;
+  }
+
+  .about .about-copy li img {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  .about .primary-btn {
+    display: block;
+    margin: 16px auto 0;
+  }
+
+  .about .about-photo {
+    --about-frame-offset: 10px;
+    justify-self: center;
+    margin: 0 auto;
+    transform: none;
+    width: min(100%, 320px);
+  }
+
+  .about .about-photo::after {
+    display: block;
+    border-width: 2px;
+  }
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 480px) {
+  .section.about {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    gap: 14px;
+  }
+
+  .about .about-photo {
+    --about-frame-offset: 8px;
+  }
+
+  .about .about-photo::after {
+    display: block;
+  }
+}
+
+/* EXTRA SMALL MOBILE SCREENS */
+
+@media (max-width: 340px) {
+  .section.about {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    gap: 12px;
+  }
+
+  .about .about-title {
+    font-size: clamp(1.85rem, 9vw, 2.2rem);
+  }
+
+  .about .about-photo {
+    --about-frame-offset: 6px;
+    width: min(100%, 286px);
+  }
+}
+
+/* MOBILE TOUCH ANIMATION */
+
+@media (hover: none) and (pointer: coarse) {
+  .about .about-photo::after {
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  .about .about-photo:active::after {
+    opacity: 1;
+    transform: translate(
+      var(--about-frame-offset),
+      var(--about-frame-offset)
+    );
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
   .about-photo::after {
-    display: none;
+    transition: none;
   }
 }
